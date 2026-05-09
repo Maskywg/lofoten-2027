@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>E10 羅弗敦群島 · 2027 秋季極光自駕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#faf6f0;--warm:#fff9f2;--bark:#3d2b1f;--bark-l:#5c4030;
+  --muted:#8a7060;--rust:#c4622d;--amber:#e8943a;--gold:#d4a843;
+  --sage:#6b8c6e;--moss:#4a6b4d;
+  --border:rgba(61,43,31,0.1);--borderw:rgba(196,98,45,0.2);
+}
+html{scroll-behavior:smooth;font-size:17px}
+body{background:var(--cream);color:var(--bark);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.75;max-width:960px;margin:0 auto}
+
+/* HERO */
+.hero{position:relative;background:linear-gradient(160deg,#e8d5b8 0%,#f2e0c4 40%,#e0d0b0 100%);padding:4.75rem 2rem 3.5rem;text-align:center;overflow:hidden}
+.leaf{position:absolute;border-radius:50% 0 50% 0;opacity:0.16;pointer-events:none}
+.l1{width:160px;height:100px;background:#c4622d;top:-30px;left:-40px;transform:rotate(-20deg)}
+.l2{width:120px;height:80px;background:#e8943a;top:15px;right:20px;transform:rotate(30deg)}
+.l3{width:90px;height:60px;background:#d4a843;bottom:25px;left:18%;transform:rotate(15deg)}
+.l4{width:130px;height:85px;background:#6b8c6e;bottom:-15px;right:12%;transform:rotate(-25deg)}
+.l5{width:60px;height:40px;background:#c4622d;top:45%;left:6%;transform:rotate(45deg)}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--rust);margin-bottom:1rem;opacity:.95}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(44px,7vw,74px);font-weight:600;line-height:1.08;color:var(--bark);margin-bottom:.85rem}
+.hero-title em{font-style:italic;color:var(--rust)}
+.hero-sub{font-size:17px;font-weight:500;color:var(--bark-l);margin-bottom:2.25rem;letter-spacing:.3px}
+.pills{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);border:1px solid rgba(196,98,45,.32);border-radius:100px;padding:8px 17px;font-size:15px;font-weight:600;color:var(--bark-l);backdrop-filter:blur(4px)}
+.dot-r{width:6px;height:6px;border-radius:50%;background:var(--rust);flex-shrink:0}
+
+/* MAP SECTION */
+.map-wrap{background:var(--warm);border-top:.5px solid var(--border);border-bottom:.5px solid var(--border);padding:2.25rem 1.5rem 0}
+.map-label{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--rust);text-align:center;margin-bottom:1.1rem}
+.map-container{max-width:840px;margin:0 auto}
+.map-svg{width:100%;height:auto;display:block;border-radius:10px}
+.map-pin{cursor:pointer;transition:filter .15s}
+.map-pin:hover{filter:brightness(1.1)}
+.map-pin.active circle.bg{stroke:#3d2b1f;stroke-width:2.5;stroke-opacity:1}
+
+/* STOP CARD */
+.stop-card{
+  margin-top:1rem;
+  background:var(--warm);
+  border:.5px solid var(--borderw);
+  border-left:3px solid var(--amber);
+  border-radius:0 14px 14px 0;
+  overflow:hidden;
+  min-height:90px;
+  transition:opacity .2s ease;
+}
+.stop-card-body{padding:1.2rem 1.35rem .95rem}
+.stop-card-name{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--rust);margin-bottom:7px}
+.stop-card-desc{font-size:16px;color:var(--bark-l);line-height:1.75;margin-bottom:.95rem}
+.stop-links{display:flex;gap:6px;flex-wrap:wrap}
+.link-btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:7px 13px;border-radius:100px;border:1px solid var(--borderw);color:var(--rust);background:rgba(196,98,45,.07);text-decoration:none;transition:background .15s}
+.link-btn:hover{background:rgba(196,98,45,.15)}
+.link-icon{flex-shrink:0}
+
+/* PHOTO GALLERY */
+.photo-gallery{display:flex;gap:8px;padding:.875rem 1.125rem 1rem;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--borderw) transparent}
+.photo-gallery::-webkit-scrollbar{height:4px}
+.photo-gallery::-webkit-scrollbar-track{background:transparent}
+.photo-gallery::-webkit-scrollbar-thumb{background:var(--borderw);border-radius:4px}
+.photo-gallery img{height:130px;width:auto;min-width:160px;border-radius:10px;object-fit:cover;flex-shrink:0;cursor:pointer;transition:transform .18s, box-shadow .18s;border:.5px solid var(--border)}
+.photo-gallery img:hover{transform:scale(1.04);box-shadow:0 4px 16px rgba(61,43,31,.15)}
+.hint{text-align:center;font-size:14px;font-weight:500;color:var(--muted);padding:.7rem 0 1.35rem;opacity:.9}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(20,10,5,.9);z-index:9999;align-items:center;justify-content:center;padding:1.5rem;cursor:pointer}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:88vh;border-radius:12px;object-fit:contain;cursor:default;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-close{position:fixed;top:1.25rem;right:1.25rem;background:rgba(255,255,255,.15);border:none;color:white;font-size:20px;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:background .15s}
+.lb-close:hover{background:rgba(255,255,255,.28)}
+
+/* ROUTE BAR */
+.route-bar{display:flex;align-items:center;justify-content:center;gap:0;padding:1.45rem 2rem;overflow-x:auto;background:var(--warm);border-bottom:.5px solid var(--border)}
+.rs{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.rs-name{font-size:13px;font-weight:700;color:var(--bark-l);text-align:center;max-width:78px;line-height:1.25}
+.rd{width:8px;height:8px;border-radius:50%;background:var(--amber);margin:6px 0 4px;flex-shrink:0}
+.rd.key{width:11px;height:11px;background:var(--rust);box-shadow:0 0 7px rgba(196,98,45,.4)}
+.rl{width:30px;height:1px;background:linear-gradient(90deg,var(--amber),var(--gold));opacity:.5;margin-top:-2px;align-self:center;flex-shrink:0}
+
+/* MAIN CONTENT */
+.section{padding:0 1.75rem 3rem;max-width:850px;margin:0 auto}
+.sec-label{font-size:15px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--rust);margin:2.7rem 0 1.15rem;padding-bottom:.65rem;border-bottom:1px solid var(--borderw)}
+.bases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.base{background:var(--warm);border:1px solid var(--border);border-radius:14px;padding:1.15rem;text-align:center}
+.base-icon{font-size:25px;margin-bottom:6px}
+.base-name{font-size:17px;font-weight:700;color:var(--bark);margin-bottom:3px}
+.base-n{font-size:14px;font-weight:700;color:var(--rust)}
+.base-loc{font-size:14px;color:var(--bark-l);margin-top:5px;line-height:1.45}
+.hi{background:rgba(232,148,58,.1);border:1px solid rgba(232,148,58,.28);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;padding:1.05rem 1.35rem;margin-bottom:1.35rem;font-size:16px;color:var(--bark-l);line-height:1.85}
+.hi strong{color:var(--rust);font-weight:800}
+
+/* DAYS */
+.day-grid{display:flex;flex-direction:column}
+.dc{display:grid;grid-template-columns:70px 1fr}
+.dc:not(:last-child) .dcon{border-bottom:.5px solid var(--border)}
+.dnc{display:flex;flex-direction:column;align-items:center;padding-top:1.25rem}
+.dn{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--rust);letter-spacing:1.5px;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.9}
+.dl{width:1px;flex:1;background:linear-gradient(180deg,rgba(196,98,45,.15) 0%,transparent 100%);margin-top:8px}
+.dcon{padding:1.25rem 0 1.25rem .875rem}
+.dh{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.4rem;flex-wrap:wrap}
+.dt{font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:var(--bark);line-height:1.28}
+.tags{display:flex;gap:4px;flex-wrap:wrap;flex-shrink:0}
+.tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.3px}
+.ta{background:rgba(107,140,110,.12);color:var(--moss);border:.5px solid rgba(107,140,110,.3)}
+.td{background:rgba(212,168,67,.12);color:#8a6a10;border:.5px solid rgba(212,168,67,.3)}
+.tp{background:rgba(196,98,45,.1);color:var(--rust);border:.5px solid rgba(196,98,45,.25)}
+.tr{background:rgba(138,112,96,.08);color:var(--muted);border:.5px solid rgba(138,112,96,.2)}
+.dd{font-size:16.5px;color:var(--bark-l);line-height:1.85}
+.dd strong{color:var(--bark);font-weight:800}
+
+.warn{background:rgba(212,168,67,.09);border:1px solid rgba(212,168,67,.28);border-radius:12px;padding:1.05rem 1.35rem;font-size:16px;color:var(--bark-l);line-height:1.8}
+.warn strong{color:#8a6a10;font-weight:800}
+.spirit{background:linear-gradient(135deg,rgba(196,98,45,.06),rgba(107,140,110,.06));border:.5px solid var(--borderw);border-radius:14px;padding:1.25rem 1.5rem}
+.spirit p{font-size:19px;color:var(--bark-l);line-height:1.85;font-family:'Playfair Display',serif;font-style:italic}
+.spirit strong{font-style:normal;font-weight:600;color:var(--rust)}
+
+.footer{text-align:center;padding:2.25rem;font-size:14px;font-weight:600;color:rgba(92,64,48,.72);letter-spacing:2px;border-top:.5px solid var(--border);background:var(--warm);margin-top:1rem}
+
+/* SCROLL ANIMATION */
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .5s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+@media (max-width: 700px){
+  html{font-size:16px}
+  body{max-width:none}
+  .hero{padding:3.75rem 1.15rem 2.65rem}
+  .hero-title{font-size:clamp(42px,13vw,58px)}
+  .hero-sub{font-size:16px}
+  .pill{font-size:14px;padding:7px 14px}
+  .map-wrap{padding:1.75rem .75rem 0}
+  .map-label{font-size:13px;line-height:1.55;letter-spacing:1.5px}
+  .route-bar{justify-content:flex-start;padding:1.2rem 1rem}
+  .section{padding:0 1rem 2.5rem}
+  .bases{grid-template-columns:1fr;gap:9px}
+  .dc{grid-template-columns:56px 1fr}
+  .dcon{padding-left:.55rem}
+  .dh{gap:.55rem}
+  .dt{font-size:19px}
+  .dd,.warn,.hi,.stop-card-desc{font-size:16px}
+  .photo-gallery img{height:150px;min-width:190px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="leaf l1"></div><div class="leaf l2"></div><div class="leaf l3"></div><div class="leaf l4"></div><div class="leaf l5"></div>
+  <p class="eyebrow">2027 秋季極光自駕</p>
+  <h1 class="hero-title">E10 公路<br><em>羅弗敦群島</em> 12 天</h1>
+  <p class="hero-sub">Evenes → Svolvær → Henningsvær → Leknes → Reine → Å</p>
+  <div class="pills">
+    <div class="pill"><span class="dot-r"></span>9月下旬出發</div>
+    <div class="pill"><span class="dot-r"></span>12 天行程</div>
+    <div class="pill"><span class="dot-r"></span>E10 全線自駕</div>
+    <div class="pill"><span class="dot-r"></span>極光季開始</div>
+  </div>
+</div>
+
+<!-- INTERACTIVE MAP -->
+<div class="map-wrap fade-in">
+  <p class="map-label">E10 自駕路線 — 點擊停點看景色照片與連結</p>
+  <div class="map-container">
+    <svg class="map-svg" viewBox="0 0 720 310" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#c5e0ef"/>
+          <stop offset="100%" stop-color="#daeef8"/>
+        </linearGradient>
+      </defs>
+      <rect width="720" height="310" fill="url(#seaGrad)" rx="10"/>
+      <!-- mainland -->
+      <path d="M610,0 L720,0 L720,185 Q698,174 676,178 Q654,183 634,168 Q617,156 606,140 Q595,120 600,98 Q605,75 610,50 Z" fill="#c8b89a" opacity="0.55"/>
+      <!-- sea labels -->
+      <text x="530" y="258" font-size="13" fill="#3f86a8" font-family="DM Sans,sans-serif" opacity="0.9" font-style="italic">Vestfjorden</text>
+      <text x="42" y="292" font-size="13" fill="#3f86a8" font-family="DM Sans,sans-serif" opacity="0.9" font-style="italic">Norwegian Sea</text>
+      <!-- islands -->
+      <path d="M465,48 Q490,36 514,42 Q536,48 546,65 Q552,82 541,100 Q530,115 511,120 Q490,124 472,116 Q450,107 444,90 Q438,72 465,48Z" fill="#bfb18a" opacity="0.9"/>
+      <path d="M410,90 Q424,82 438,86 Q448,93 444,105 Q437,114 424,110 Q410,105 410,90Z" fill="#bfb18a" opacity="0.78"/>
+      <path d="M322,104 Q346,93 374,96 Q397,100 412,114 Q420,129 414,145 Q405,160 388,165 Q367,169 347,163 Q327,156 316,140 Q307,124 322,104Z" fill="#bfb18a" opacity="0.9"/>
+      <path d="M230,143 Q254,132 278,137 Q296,143 302,158 Q304,172 291,181 Q276,188 259,186 Q240,182 228,169 Q221,156 230,143Z" fill="#bfb18a" opacity="0.85"/>
+      <path d="M148,165 Q168,154 188,159 Q207,165 215,179 Q219,194 210,207 Q199,217 182,219 Q163,219 150,209 Q136,197 140,181 Q143,170 148,165Z" fill="#bfb18a" opacity="0.85"/>
+      <path d="M95,198 Q107,192 117,198 Q123,206 117,215 Q109,221 100,216 Q93,208 95,198Z" fill="#bfb18a" opacity="0.65"/>
+      <!-- E10 road -->
+      <path d="M562,78 Q540,76 518,78 Q494,80 475,85 Q456,90 436,96 Q417,102 404,108 Q385,117 365,122 Q349,127 332,132 Q312,138 293,146 Q274,155 256,162 Q240,169 224,175 Q205,183 185,191 Q169,197 153,202"
+            fill="none" stroke="#c4622d" stroke-width="3" stroke-dasharray="7,4" opacity="0.6" stroke-linecap="round"/>
+      <!-- direction arrows -->
+      <text x="510" y="73" font-size="16" fill="#c4622d" opacity="0.72">→</text>
+      <text x="445" y="98" font-size="16" fill="#c4622d" opacity="0.72">→</text>
+      <text x="330" y="130" font-size="16" fill="#c4622d" opacity="0.72">→</text>
+      <text x="222" y="168" font-size="16" fill="#c4622d" opacity="0.72">→</text>
+
+      <!-- PINS -->
+      <g class="map-pin" id="pin-evenes" onclick="sel('evenes')" transform="translate(568,70)">
+        <circle class="bg" r="10" fill="#e8943a" opacity="0.9"/>
+        <circle r="4" fill="white" opacity="0.95"/>
+        <text x="0" y="-16" text-anchor="middle" font-size="12" fill="#3d2b1f" font-family="DM Sans,sans-serif" font-weight="700">Evenes ✈</text>
+      </g>
+      <g class="map-pin" id="pin-svolvaer" onclick="sel('svolvaer')" transform="translate(476,86)">
+        <circle class="bg" r="13" fill="#c4622d" opacity="0.95"/>
+        <circle r="5" fill="white" opacity="0.95"/>
+        <text x="0" y="-19" text-anchor="middle" font-size="13" fill="#3d2b1f" font-family="DM Sans,sans-serif" font-weight="700">Svolvær</text>
+        <text x="0" y="-7" text-anchor="middle" font-size="10" fill="#5c4030" font-family="DM Sans,sans-serif" font-weight="700">基地①</text>
+      </g>
+      <g class="map-pin" id="pin-henning" onclick="sel('henning')" transform="translate(410,113)">
+        <circle class="bg" r="9" fill="#e8943a" opacity="0.9"/>
+        <circle r="3.5" fill="white" opacity="0.95"/>
+        <text x="0" y="-15" text-anchor="middle" font-size="12" fill="#3d2b1f" font-family="DM Sans,sans-serif" font-weight="700">Henningsvær</text>
+      </g>
+      <g class="map-pin" id="pin-haukland" onclick="sel('haukland')" transform="translate(344,130)">
+        <circle class="bg" r="9" fill="#d4a843" opacity="0.9"/>
+        <circle r="3.5" fill="white" opacity="0.95"/>
+        <text x="0" y="23" text-anchor="middle" font-size="12" fill="#3d2b1f" font-family="DM Sans,sans-serif" font-weight="700">Haukland</text>
+      </g>
+      <g class="map-pin" id="pin-leknes" onclick="sel('leknes')" transform="translate(300,145)">
+        <circle class="bg" r="13" fill="#c4622d" opacity="0.95"/>
+        <circle r="5" fill="white" opacity="0.95"/>
+        <text x="0" y="24" text-anchor="middle" font-size="13" fill="#3d2b1f" font-family="DM Sans,sans-serif" font-weight="700">Leknes</text>
+        <text x="0" y="36" text-anchor="middle" font-size="10" fill="#5c4030" font-family="DM Sans,sans-serif" font-weight="700">基地②</text>
+      </g>
+      <g class="map-pin" id="pin-nusfjord" onclick="sel('nusfjord')" transform="translate(252,163)">
+        <circle class="bg" r="9" fill="#6b8c6e" opacity="0.9"/>
+        <circle r="3.5" fill="white" opacity="0.95"/>
+        <text x="0" y="-15" text-anchor="middle" font-size="12" fill="#3d2b1f" font-family="DM Sans,sans-serif" font-weight="700">Nusfjord</text>
+      </g>
+      <g class="map-pin" id="pin-reine" onclick="sel('reine')" transform="translate(180,188)">
+        <circle class="bg" r="13" fill="#c4622d" opacity="0.95"/>
+        <circle r="5" fill="white" opacity="0.95"/>
+        <text x="0" y="-19" text-anchor="middle" font-size="13" fill="#3d2b1f" font-family="DM Sans,sans-serif" font-weight="700">Reine ★</text>
+        <text x="0" y="-7" text-anchor="middle" font-size="10" fill="#5c4030" font-family="DM Sans,sans-serif" font-weight="700">基地③</text>
+      </g>
+      <g class="map-pin" id="pin-aa" onclick="sel('aa')" transform="translate(136,204)">
+        <circle class="bg" r="9" fill="#e8943a" opacity="0.9"/>
+        <circle r="3.5" fill="white" opacity="0.95"/>
+        <text x="0" y="23" text-anchor="middle" font-size="14" fill="#3d2b1f" font-family="DM Sans,sans-serif" font-weight="700">Å</text>
+        <text x="0" y="36" text-anchor="middle" font-size="10" fill="#5c4030" font-family="DM Sans,sans-serif" font-weight="700">終點</text>
+      </g>
+
+      <!-- LEGEND -->
+      <g transform="translate(12,268)">
+        <circle cx="8" cy="8" r="8" fill="#c4622d" opacity="0.9"/><circle cx="8" cy="8" r="3.5" fill="white"/>
+        <text x="22" y="12" font-size="11" fill="#5c4030" font-family="DM Sans,sans-serif" font-weight="700">基地（長住）</text>
+        <circle cx="105" cy="8" r="7" fill="#e8943a" opacity="0.9"/><circle cx="105" cy="8" r="3" fill="white"/>
+        <text x="118" y="12" font-size="11" fill="#5c4030" font-family="DM Sans,sans-serif" font-weight="700">日間停點</text>
+        <circle cx="188" cy="8" r="7" fill="#6b8c6e" opacity="0.9"/><circle cx="188" cy="8" r="3" fill="white"/>
+        <text x="201" y="12" font-size="11" fill="#5c4030" font-family="DM Sans,sans-serif" font-weight="700">支線景點</text>
+        <line x1="268" y1="8" x2="302" y2="8" stroke="#c4622d" stroke-width="2.5" stroke-dasharray="6,3" opacity="0.65"/>
+        <text x="308" y="12" font-size="11" fill="#5c4030" font-family="DM Sans,sans-serif" font-weight="700">E10 公路</text>
+      </g>
+    </svg>
+
+    <div class="stop-card" id="stop-card">
+      <div class="stop-card-body">
+        <div class="stop-card-name">點擊地圖上的停點</div>
+        <div class="stop-card-desc">即可看到景色照片、行程說明與官方參考連結 ↑</div>
+      </div>
+    </div>
+    <p class="hint">📸 照片可點擊放大 · 🔗 連結在新分頁開啟</p>
+  </div>
+</div>
+
+<!-- ROUTE BAR -->
+<div class="route-bar fade-in">
+  <div class="rs"><div class="rs-name">Evenes</div><div class="rd"></div></div><div class="rl"></div>
+  <div class="rs"><div class="rs-name">Svolvær</div><div class="rd key"></div></div><div class="rl"></div>
+  <div class="rs"><div class="rs-name">Henning-vær</div><div class="rd"></div></div><div class="rl"></div>
+  <div class="rs"><div class="rs-name">Haukland</div><div class="rd"></div></div><div class="rl"></div>
+  <div class="rs"><div class="rs-name">Leknes</div><div class="rd key"></div></div><div class="rl"></div>
+  <div class="rs"><div class="rs-name">Nusfjord</div><div class="rd"></div></div><div class="rl"></div>
+  <div class="rs"><div class="rs-name">Reine</div><div class="rd key"></div></div><div class="rl"></div>
+  <div class="rs"><div class="rs-name">Å</div><div class="rd"></div></div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="section">
+
+  <p class="sec-label fade-in">住宿基地策略</p>
+  <div class="bases fade-in">
+    <div class="base"><div class="base-icon">⚓</div><div class="base-name">東羅弗敦</div><div class="base-n">2–3 晚</div><div class="base-loc">Svolvær · Kabelvåg</div></div>
+    <div class="base"><div class="base-icon">🏖</div><div class="base-name">中段海灘</div><div class="base-n">2–3 晚</div><div class="base-loc">Leknes · Ballstad · Ramberg</div></div>
+    <div class="base"><div class="base-icon">🏔</div><div class="base-name">最美漁村</div><div class="base-n">2–3 晚</div><div class="base-loc">Reine · Hamnøy</div></div>
+  </div>
+
+  <div class="hi fade-in"><strong>秋季追光黃金窗口：</strong>9月下旬白天仍有秋色，入夜後氣溫轉涼，天空清澈透明。秋分前後地磁活動統計上較活躍，E10 沿線北朝海灘視野開闊，是極光觀測的理想位置。</div>
+
+  <p class="sec-label fade-in">每日行程</p>
+  <div class="day-grid fade-in">
+    <div class="dc"><div class="dnc"><div class="dn">Day 1</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">台北 → 奧斯陸</div><div class="tags"><span class="tag tr">抵達</span></div></div><p class="dd">長途飛行日，抵達後住機場或市區酒店。不排行程，保存體力，調整時差。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 2</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">奧斯陸 → Evenes → Svolvær</div><div class="tags"><span class="tag td">自駕</span><span class="tag ta">追光</span></div></div><p class="dd">飛往 Evenes 取車，接上 <strong>E10 公路</strong>。往 Svolvær 開，第一晚不貪遠。天氣好就在 Svolvær 附近初試極光，秋季天黑約晚間 8 點後。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 3</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">Svolvær / Kabelvåg / Henningsvær</div><div class="tags"><span class="tag tp">拍照</span><span class="tag ta">追光</span></div></div><p class="dd">白天走 <strong>Henningsvær</strong> 橋中足球場、Kabelvåg 港口。晚上查雲圖，往 Gimsøy 或 Hov 附近北朝海岸找開闊天空。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 4</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">Svolvær → Haukland / Uttakleiv → Leknes</div><div class="tags"><span class="tag td">自駕</span><span class="tag tp">拍照</span></div></div><p class="dd">進入 E10 精華段，慢慢開，停 <strong>Haukland Beach</strong>、Uttakleiv、Eggum。秋季白沙灘配橘紅山色，晚上住 Leknes 或 Ballstad 機動追光。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 5</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">Leknes → Nusfjord → Ramberg / Flakstad</div><div class="tags"><span class="tag tp">拍照</span><span class="tag ta">追光</span></div></div><p class="dd">走支線慢逛。<strong>Nusfjord</strong> 傳統漁村、<strong>Rambergstranda</strong> 白沙灘秋日倒映山色，都是極光候選點。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 6</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">Ramberg → Hamnøy → Reine</div><div class="tags"><span class="tag ta">核心追光</span><span class="tag tp">拍照</span></div></div><p class="dd">進入最夢幻段。<strong>Hamnøy、Reine、Sakrisøy</strong> 紅色漁屋在秋日下更飽和。住 Reine 或 Hamnøy，這晚是行程的靈魂時刻。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 7</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">Reine / Å 慢旅行</div><div class="tags"><span class="tag tr">深度慢遊</span><span class="tag ta">追光</span></div></div><p class="dd">不換住宿。白天去 <strong>Å</strong> 鱈魚博物館散步，Reinebringen 秋季路況好視體力決定。晚上再追一次極光，連住同地讓追光更從容。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 8</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">Reine → Leknes / Ballstad</div><div class="tags"><span class="tag td">補拍</span></div></div><p class="dd">往回開，心態改成「補拍日」。天氣好補海灘倒影，天氣差就找咖啡館漁港感受自駕生活節奏。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 9</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">Leknes → Svolvær</div><div class="tags"><span class="tag ta">最後追光</span><span class="tag tp">拍照</span></div></div><p class="dd">回到東側，補 <strong>Henningsvær、Austnesfjorden、Gimsøystraumen</strong> 等景觀點。今晚是最後一晚羅弗敦極光機會，好好把握。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 10</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">Svolvær → Evenes → 奧斯陸</div><div class="tags"><span class="tag tr">返程</span></div></div><p class="dd">還車飛回奧斯陸。不排太緊，路況留緩衝，輕鬆結束羅弗敦段。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 11</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">奧斯陸緩衝日</div><div class="tags"><span class="tag tr">緩衝</span></div></div><p class="dd">行程保險日。若前段遇到狀況這天救命；若一切順利，就逛 <strong>MUNCH Museum</strong>、Aker Brygge 碼頭或奧斯陸峽灣。</p></div></div>
+    <div class="dc"><div class="dnc"><div class="dn">Day 12</div><div class="dl"></div></div><div class="dcon"><div class="dh"><div class="dt">奧斯陸 → 台北</div><div class="tags"><span class="tag tr">回程</span></div></div><p class="dd">帶著極光記憶和漁屋照片回家。</p></div></div>
+  </div>
+
+  <p class="sec-label fade-in">風險與注意事項</p>
+  <div class="warn fade-in"><strong>秋季自駕提醒：</strong>9月下旬氣溫已明顯下降，山區路況變化快。出發前查 <a href="https://www.vegvesen.no/vegprosjekter/veistrekninger/e10lofoten/" target="_blank" style="color:var(--rust)">vegvesen.no</a> 最新路況與 E10 隧道工程資訊。Lofoten 景觀公路主線約 230 km，支線各需額外時間規劃。挪威租車建議選配全季胎，信用卡留足保證金額度。</div>
+
+  <p class="sec-label fade-in">這趟的精神</p>
+  <div class="spirit fade-in"><p>今年跟團探路北歐，看了北角日不落；明年秋天，自己開進 E10，追羅弗敦的極光。<strong>深度取代廣度，漁村取代景點打卡，自駕節奏取代團體行程。</strong></p></div>
+</div>
+
+<div class="footer">E10 Lofoten · 羅弗敦群島 · 2027 秋季極光自駕</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <button class="lb-close" onclick="closeLB(event)">✕</button>
+  <img id="lb-img" src="" alt="景色照片" onclick="event.stopPropagation()"/>
+</div>
+
+<script>
+const stops = {
+  evenes:{
+    name:'✈ Evenes — 取車出發點',
+    desc:'Day 2 飛抵 Harstad/Narvik Airport，租車後正式接上 E10 公路。整趟自駕旅程的起點，建議提早到機場辦好手續，下午出發往 Svolvær 約 1.5 小時車程。',
+    photos:[
+      'https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=700&q=82',
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=82'
+    ],
+    links:[
+      {l:'Avinor 機場官網', u:'https://www.avinor.no/flyplass/harstad-narvik/'},
+      {l:'E10 道路工程資訊', u:'https://www.vegvesen.no/vegprosjekter/veistrekninger/e10lofoten/'}
+    ]
+  },
+  svolvaer:{
+    name:'⚓ Svolvær — 東羅弗敦基地①',
+    desc:'羅弗敦最大城鎮，住宿與補給最方便。Svolværgeita 雙峰岩、Svinøya 小島、漁人碼頭都值得散步探索。秋季天黑後約晚 8 點，往附近北朝海岸追極光。',
+    photos:[
+      'https://images.unsplash.com/photo-1520769945061-0a448c463865?w=700&q=82',
+      'https://images.unsplash.com/photo-1548013146-72479768bada?w=700&q=82',
+      'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700&q=82'
+    ],
+    links:[
+      {l:'Visit Lofoten 官方', u:'https://visitlofoten.com/en/destination/svolvaer/'},
+      {l:'Fjord Tours 城市指南', u:'https://www.fjordtours.com/en/norway/places-to-visit/northern-norway/svolvaer'},
+      {l:'詳細旅遊攻略', u:'https://nerdnomads.com/svolvaer-guide-lofoten'}
+    ]
+  },
+  henning:{
+    name:'⚽ Henningsvær — 橋中足球場漁村',
+    desc:'「羅弗敦的威尼斯」，世界最美足球場就蓋在兩座小島之間。藝廊（Kaviar Factory）、咖啡館（Klatrekafeen）、海鷹觀察一應俱全。距 Svolvær 25 分鐘車程。',
+    photos:[
+      'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700&q=82',
+      'https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=700&q=82'
+    ],
+    links:[
+      {l:'Visit Lofoten 官方', u:'https://visitlofoten.com/en/destination/henningsvaer/'},
+      {l:'完整旅遊指南', u:'https://nerdnomads.com/henningsvaer-guide-lofoten'},
+      {l:'Norway Explained', u:'https://norwayexplained.com/henningsvaer/'}
+    ]
+  },
+  haukland:{
+    name:'🏖 Haukland Beach — 北歐最美白沙灘',
+    desc:'Google 評分 4.8/5，秋季搭配橘紅山色絕美。旁邊有咖啡館可以喝熱飲，步道可走到 Uttakleiv 海灘，夜晚朝北方向是極光觀測熱點。',
+    photos:[
+      'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=82',
+      'https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=700&q=82'
+    ],
+    links:[
+      {l:'Visit Lofoten 海灘指南', u:'https://visitlofoten.com/en/topic/beaches-in-lofoten/'},
+      {l:'Haukland Beach 官網', u:'http://hauklandbeach.no/'}
+    ]
+  },
+  leknes:{
+    name:'🛒 Leknes — 中段補給基地②',
+    desc:'E10 中段最方便的補給點，超市、加油站、Vinmonopolet（挪威酒專賣）都在這裡。距 Haukland Beach 和 Nusfjord 各約 30 分鐘，是機動追光的理想基地。',
+    photos:[
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=82',
+      'https://images.unsplash.com/photo-1548013146-72479768bada?w=700&q=82'
+    ],
+    links:[
+      {l:'羅弗敦完整攻略', u:'https://isleofnomads.com/travel-and-discover/countries/norway/lofoten-guide-itinerary'},
+      {l:'Travel To Norway 指南', u:'https://traveltonorway.org/lofoten-islands-travel-guide/'}
+    ]
+  },
+  nusfjord:{
+    name:'🏚 Nusfjord — 珍珠漁村（支線景點）',
+    desc:'1975年挪威提名 UNESCO 保護的傳統漁村，常住居民僅 28 人卻年迎 9 萬遊客。魚油工廠、鐵匠舖、船屋都保存如昔。入村需購票約 NOK 80。',
+    photos:[
+      'https://images.unsplash.com/photo-1520769945061-0a448c463865?w=700&q=82',
+      'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=700&q=82'
+    ],
+    links:[
+      {l:'Go Fjords 介紹', u:'https://gofjords.com/inspiration/norway/7-lofoten-villages-at-a-glance/'},
+      {l:'Nordiva Tours 指南', u:'https://nordivatours.com/lofoten-islands-summer-guide/'}
+    ]
+  },
+  reine:{
+    name:'★ Reine — 挪威最美漁村 · 基地③',
+    desc:'被挪威全國性雜誌評選為最美麗的聚落。紅色漁屋倒映峽灣，雪山聳立其後，秋日尤為夢幻。Reinebringen 健行、Reinefjord 船遊都在這裡出發。',
+    photos:[
+      'https://images.unsplash.com/photo-1551524163-32e8fc4da7f6?w=700&q=82',
+      'https://images.unsplash.com/photo-1562832135-14a35d25edef?w=700&q=82',
+      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=82'
+    ],
+    links:[
+      {l:'Visit Lofoten 官方', u:'https://visitlofoten.com/en/destination/reine/'},
+      {l:'Lofoten.com 介紹', u:'https://www.lofoten.com/en/locations-in-lofoten/reine/'},
+      {l:'Reinebringen 健行指南', u:'https://visitlofoten.com/en/guide/reinebringen-hike/'},
+      {l:'Hurtigruten 旅遊指南', u:'https://www.hurtigruten.com/en/ports/reine'}
+    ]
+  },
+  aa:{
+    name:'🏁 Å — E10 公路最西端終點',
+    desc:'羅弗敦最南端的古老漁村，E10 公路在此畫下句點。鱈魚博物館、挪威漁村博物館、1850年代的鱈魚肝油工廠都保存完整。從 Reine 開車約 20 分鐘。',
+    photos:[
+      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=82',
+      'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=82'
+    ],
+    links:[
+      {l:'E10 景觀公路官方', u:'https://www.nasjonaleturistveger.no/en/routes/lofoten'},
+      {l:'Go Fjords — Å 介紹', u:'https://gofjords.com/inspiration/norway/7-lofoten-villages-at-a-glance/'}
+    ]
+  }
+};
+
+let active = null;
+function sel(id) {
+  if (active) {
+    const prev = document.getElementById('pin-' + active);
+    if (prev) prev.classList.remove('active');
+  }
+  const pin = document.getElementById('pin-' + id);
+  if (pin) pin.classList.add('active');
+  active = id;
+  const s = stops[id];
+  const card = document.getElementById('stop-card');
+  card.style.opacity = '0';
+  setTimeout(() => {
+    const linksHTML = s.links.map(l =>
+      `<a class="link-btn" href="${l.u}" target="_blank" rel="noopener">
+        <svg class="link-icon" width="10" height="10" viewBox="0 0 12 12" fill="none">
+          <path d="M7 1h4v4M11 1L5 7M3 3H1v8h8V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>${l.l}</a>`
+    ).join('');
+    const photosHTML = s.photos && s.photos.length
+      ? `<div class="photo-gallery">${s.photos.map(p =>
+          `<img src="${p}" alt="景色照片" onclick="openLB('${p}')" loading="lazy"/>`
+        ).join('')}</div>`
+      : '';
+    card.innerHTML = `
+      <div class="stop-card-body">
+        <div class="stop-card-name">${s.name}</div>
+        <div class="stop-card-desc">${s.desc}</div>
+        <div class="stop-links">${linksHTML}</div>
+      </div>${photosHTML}`;
+    card.style.opacity = '1';
+    card.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }, 170);
+}
+
+function openLB(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLB(e) {
+  if (!e || e.target !== document.getElementById('lb-img')) {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeLB(); });
+
+// Scroll fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.08});
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
